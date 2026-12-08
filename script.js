@@ -54,3 +54,26 @@ const livros = [
 // 3- No #contagem, mostre "5 livros, 2 depois de 1950" (filter e length)
 // 4- No #titulo-livros, mostre: "Destaque: " + o titulo do Jorge Amado (find)
 
+const listaLivros = document.querySelector("#livros");
+
+livros.forEach((livro) => {
+  const li = document.createElement('li');
+  li.textContent = `${livro.titulo} (${livro.ano})`;
+  if (livro.ano > 1950) {
+    li.classList.add('destaque');
+  }
+  listaLivros.append(li);
+});
+
+
+const contagem = document.querySelector("#contagem");
+
+const recentes = livros.filter((livro) => livro.ano > 1950);
+contagem.textContent = `${livros.length} livros, ${recentes.length} depois de 1950`;
+
+const doJorge = livros.find((livro) => livro.autor == 'Jorge Amado');
+const tituloLivros = document.querySelector("#titulo-livros");
+
+tituloLivros.textContent = `Destaque: ${doJorge.titulo}`;
+
+
