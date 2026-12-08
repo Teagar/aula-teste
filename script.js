@@ -28,7 +28,9 @@ const cantina =  [
 
 lista.textContent = '';
 
-cantina.forEach((produto) => {
+cantina
+  .filter((produto) => produto.categoria == 'salgado')
+  .forEach((produto) => {
   const li = document.createElement('li');
   li.textContent = `${produto.nome} - R$ ${produto.preco}`;
 
@@ -38,6 +40,17 @@ cantina.forEach((produto) => {
   lista.append(li);
 });
 
+const livros = [
+  { titulo: "Dom Casmurro",      autor: "Machado de Assis",     ano: 1899 },
+  { titulo: "O Cortiço",         autor: "Aluísio Azevedo",      ano: 1890 },
+  { titulo: "Capitães da Areia", autor: "Jorge Amado",          ano: 1937 },
+  { titulo: "O Alquimista",      autor: "Paulo Coelho",         ano: 1988 },
+  { titulo: "Torto Arado",       autor: "Itamar Vieira Junior", ano: 2019 },
+];
 
 
+// 1- Na lista #livros, crie um <li> para cada livro: "Dom casmurro (1899)".
+// 2- Os livros depois de 1950 ficam com a classe destaque.\
+// 3- No #contagem, mostre "5 livros, 2 depois de 1950" (filter e length)
+// 4- No #titulo-livros, mostre: "Destaque: " + o titulo do Jorge Amado (find)
 
